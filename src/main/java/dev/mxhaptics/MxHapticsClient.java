@@ -65,8 +65,7 @@ public class MxHapticsClient implements ClientModInitializer {
         // Clean bridge shutdown when the game stops.
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> bridge.shutdown());
 
-        LOGGER.info("[mxhaptics] initialized (bridge: {})",
-                ConfigManager.get().bridgeUrl);
+        LOGGER.info("[mxhaptics] initialized");
     }
 
     /** Fires a fixed test vibration (pattern 1, intensity 75) via the keybind. */

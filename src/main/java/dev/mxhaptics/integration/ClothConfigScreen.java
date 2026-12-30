@@ -4,6 +4,7 @@ import dev.mxhaptics.HapticEvent;
 import dev.mxhaptics.MxHapticsClient;
 import dev.mxhaptics.bridge.HapticBridge;
 import dev.mxhaptics.config.ConfigManager;
+import dev.mxhaptics.config.ConnectionMode;
 import dev.mxhaptics.config.EventSettings;
 import dev.mxhaptics.config.HapticConfig;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
@@ -80,6 +81,17 @@ public final class ClothConfigScreen {
                         stageTest(1, 75);
                     }
                 })
+                .build());
+
+        general.addEntry(eb.startEnumSelector(
+                        Component.translatable("mxhaptics.config.connection"),
+                        ConnectionMode.class,
+                        config.connection)
+                .setDefaultValue(ConnectionMode.AUTO)
+                .setEnumNameProvider(mode -> Component.translatable(
+                        "mxhaptics.config.connection." + ((ConnectionMode) mode).key()))
+                .setTooltip(Component.translatable("mxhaptics.config.connection.tooltip"))
+                .setSaveConsumer(v -> config.connection = v)
                 .build());
 
         general.addEntry(eb.startStrField(
@@ -169,13 +181,9 @@ public final class ClothConfigScreen {
 
         builder.setSavingRunnable(() -> {
             ConfigManager.save();
-            // Bridge URL or TLS flag may have changed: reconnect.
             if (MxHapticsClient.bridge() != null) {
-                MxHapticsClient.bridge().restart();
+                MxHapticsClient.bridge().applyConfig();
             }
-            // Fire any staged test vibration LAST, so the reconnect above has
-            // time to kick in. Use a tiny delay so a fresh WebSocket handshake
-            // has room to complete before the trigger goes out.
             if (pendingTestPattern >= 0) {
                 int p = pendingTestPattern;
                 int i = pendingTestIntensity;
@@ -193,18 +201,21 @@ public final class ClothConfigScreen {
         pendingTestIntensity = intensity;
     }
 
-    /** Fire the test after a very short delay to let a reconnect finish. */
     private static void fireTestDeferred(int pattern, int intensity) {
+        HapticBridge bridge = MxHapticsClient.bridge();
+        if (bridge == null) {
+            return;
+        }
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(150);
-            } catch (InterruptedException ignored) {
-                Thread.currentThread().interrupt();
+                for (int i = 0; i < 30 && !bridge.isConnected(); i++) {
+                    Thread.sleep(100);
+                }
+            } catch (InterruptedException e) {
+                return;
             }
-            HapticBridge bridge = MxHapticsClient.bridge();
-            if (bridge != null && bridge.isConnected()) {
-                bridge.trigger(pattern, intensity);
-            }
+            bridge.trigger(pattern, intensity);
         }, "mxhaptics-test");
         t.setDaemon(true);
         t.start();

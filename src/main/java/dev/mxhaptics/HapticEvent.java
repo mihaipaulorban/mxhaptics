@@ -8,22 +8,22 @@ package dev.mxhaptics;
 public enum HapticEvent {
 
     /** Damage taken by the player. */
-    DAMAGE("damage", true, 1, 100, 80),
+    DAMAGE("damage", true, 0, 100, 80),
 
     /** Block broken by the player. Disabled by default. */
-    BLOCK_BREAK("blockBreak", false, 0, 75, 80),
+    BLOCK_BREAK("blockBreak", false, 1, 75, 80),
 
     /** An air bubble popped (air supply icon decreased). */
     AIR_BUBBLE("airBubble", true, 1, 75, 200),
 
     /** Block placed by the player. Disabled by default. */
-    BLOCK_PLACE("blockPlace", false, 0, 75, 80),
+    BLOCK_PLACE("blockPlace", false, 1, 75, 80),
 
     /** Shield-blocked hit (melee or projectile). */
-    SHIELD_BLOCK("shieldBlock", true, 1, 50, 80),
+    SHIELD_BLOCK("shieldBlock", true, 3, 50, 80),
 
     /** Selected hotbar slot changed. Disabled by default. */
-    HOTBAR_CHANGE("hotbarChange", false, 0, 5, 20);
+    HOTBAR_CHANGE("hotbarChange", false, 6, 5, 20);
 
     private final String key;
     private final boolean defaultEnabled;

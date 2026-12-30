@@ -11,7 +11,7 @@ import java.util.Map;
 public class HapticConfig {
 
     /** Current schema version. Bumped when defaults change so we can migrate. */
-    public static final int CURRENT_VERSION = 3;
+    public static final int CURRENT_VERSION = 4;
 
     /** Default endpoint of the HapticWeb plugin for Logi Options+. */
     public static final String DEFAULT_URL = "wss://local.jmw.nz:41443/ws";
@@ -19,6 +19,8 @@ public class HapticConfig {
     /** Schema version of this file. Older files (missing the field) load as 0
      *  and get migrated on load; sanitize() bumps this to CURRENT_VERSION before save. */
     public int configVersion = 0;
+
+    public ConnectionMode connection = ConnectionMode.AUTO;
 
     /**
      * WebSocket endpoint exposed by the local plugin.
@@ -51,6 +53,9 @@ public class HapticConfig {
         }
         for (HapticEvent event : HapticEvent.values()) {
             settings(event).clamp();
+        }
+        if (connection == null) {
+            connection = ConnectionMode.AUTO;
         }
         if (bridgeUrl == null || bridgeUrl.isBlank()) {
             bridgeUrl = DEFAULT_URL;

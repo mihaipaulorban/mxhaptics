@@ -2,9 +2,10 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.mxhaptics.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "client": [
-    "BlockItemMixin"
+    "BlockItemMixin",
+    "ClientPacketListenerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

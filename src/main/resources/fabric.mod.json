@@ -3,10 +3,15 @@
   "id": "mxhaptics",
   "version": "${version}",
   "name": "MX Haptics",
-  "description": "Haptic feedback on the Logitech MX Master 4 mouse for in-game events (damage taken, shield blocks, air bubbles, blocks broken/placed, hotbar changes). REQUIRES: the HapticWeb plugin installed in Logi Options+ (available from the Logi Marketplace), and a compatible Logitech MX Master 4 mouse. Client-side only, works on any server.",
+  "description": "Haptic feedback on the Logitech MX Master 4 mouse for in-game events (damage taken, shield blocks, air bubbles, blocks broken/placed, hotbar changes). REQUIRES a Logitech MX Master 4 and, on Windows and macOS, the HapticWeb plugin for Logi Options+ (from the Logi Marketplace). On Linux it talks to the mouse directly. Client-side only, works on any server.",
   "authors": [
     "ilpoolpaul"
   ],
+  "contact": {
+    "homepage": "https://github.com/mihaipaulorban/mxhaptics",
+    "sources": "https://github.com/mihaipaulorban/mxhaptics",
+    "issues": "https://github.com/mihaipaulorban/mxhaptics/issues"
+  },
   "license": "MIT",
   "icon": "assets/mxhaptics/icon.png",
   "environment": "client",
@@ -22,9 +27,9 @@
     "mxhaptics.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "java": ">=25"
   },
   "suggests": {

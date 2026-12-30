@@ -11,6 +11,11 @@
   "mxhaptics.config.test.eventButton.click": "Toggle → Save to test",
   "mxhaptics.config.test.eventButton.tooltip": "Fires this event's currently edited pattern/intensity when you click Save Changes. The toggle is not persisted.",
 
+  "mxhaptics.config.connection": "Connection",
+  "mxhaptics.config.connection.tooltip": "Automatic uses HapticWeb on Windows and macOS, and talks to the mouse directly on Linux.",
+  "mxhaptics.config.connection.auto": "Automatic",
+  "mxhaptics.config.connection.hapticweb": "HapticWeb",
+  "mxhaptics.config.connection.linux": "Direct (Linux only)",
   "mxhaptics.config.bridgeUrl": "Haptic bridge URL",
   "mxhaptics.config.bridgeUrl.tooltip": "WebSocket endpoint of the local Logi Options+ haptic plugin (default: HapticWeb).",
   "mxhaptics.config.trustAllCertificates": "Trust all TLS certificates",
@@ -18,9 +23,9 @@
 
   "mxhaptics.config.enabled": "Enabled",
   "mxhaptics.config.pattern": "Vibration pattern (0-15)",
-  "mxhaptics.config.pattern.tooltip": "Index of the haptic waveform sent to the plugin. See the HapticWeb playground for what each pattern feels like.",
+  "mxhaptics.config.pattern.tooltip": "Index of the haptic waveform. See the HapticWeb playground for what each pattern feels like.",
   "mxhaptics.config.intensity": "Intensity",
-  "mxhaptics.config.intensity.tooltip": "0-100. Sent as an optional second byte; plugins that don't support it ignore it.",
+  "mxhaptics.config.intensity.tooltip": "0-100. Only for custom plugins: HapticWeb and the Linux connection ignore it, so pick a different pattern for a stronger or lighter vibration.",
   "mxhaptics.config.cooldownMs": "Cooldown (ms)",
   "mxhaptics.config.cooldownMs.tooltip": "Minimum time between two triggers of this event, to avoid continuous vibration.",
 
@@ -32,8 +37,8 @@
   "mxhaptics.event.hotbarChange": "Hotbar slot change",
 
   "mxhaptics.command.test.fired": "Test vibration sent (pattern %s, intensity %s).",
-  "mxhaptics.command.test.notconnected": "Haptic bridge not connected. Is Logi Options+ running with HapticWeb installed?",
+  "mxhaptics.command.test.notconnected": "Mouse not connected. On Windows and macOS check that Logi Options+ is running with HapticWeb, on Linux check the udev rule in the README.",
 
   "key.mxhaptics.test": "Test haptic vibration",
-  "key.categories.mxhaptics.controls": "MX Haptics"
+  "key.category.mxhaptics.controls": "MX Haptics"
 }
